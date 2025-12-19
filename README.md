@@ -1,70 +1,197 @@
-# Getting Started with Create React App
+🎓 Economics Study Tool - Interactive Learning Platform
+An AI-powered interactive study tool inspired by NotebookLM, featuring audio dialogue mode and video summaries for economics education.
+✨ Features
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+🎙️ Audio Two-Person Dialogue Mode: Interactive conversations with an AI economics tutor with text-to-speech
+📹 Video Summaries: Embedded YouTube videos with AI-generated summaries and key points
+📚 PDF Integration: Direct access to economics chapter materials
+🎨 Beautiful UI: Modern, responsive design with Tailwind CSS
+🤖 AI-Powered: Real-time responses using Claude Sonnet 4
 
-## Available Scripts
+🚀 Quick Start Guide
+Prerequisites
 
-In the project directory, you can run:
+Node.js (v14 or higher)
+npm or yarn
+A code editor (VS Code recommended)
 
-### `npm start`
+Step 1: Create Project
+Open your terminal and run:
+bash# Create a new React app
+npx create-react-app economics-study-tool
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# Navigate to the project directory
+cd economics-study-tool
+Step 2: Install Dependencies
+bash# Install required packages
+npm install lucide-react
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+# Install Tailwind CSS
+npm install -D tailwindcss postcss autoprefixer
 
-### `npm test`
+# Initialize Tailwind
+npx tailwindcss init -p
+Step 3: Create Project Structure
+Create the following folder structure:
+economics-study-tool/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── AudioDialogue.jsx
+│   │   ├── VideoSummaries.jsx
+│   │   └── Header.jsx
+│   ├── App.jsx
+│   ├── index.jsx
+│   └── index.css
+├── package.json
+├── tailwind.config.js
+├── postcss.config.js
+└── .gitignore
+Step 4: Copy Files
+Copy the contents of each file provided in the artifacts above:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+tailwind.config.js - Tailwind configuration
+postcss.config.js - PostCSS configuration
+src/index.css - Global styles with Tailwind
+src/index.jsx - React entry point
+src/App.jsx - Main app component
+src/components/Header.jsx - Header with navigation
+src/components/AudioDialogue.jsx - AI dialogue interface
+src/components/VideoSummaries.jsx - Video summaries section
+public/index.html - HTML template
 
-### `npm run build`
+Step 5: Run the Application
+bash# Start the development server
+npm start
+The app will open at http://localhost:3000 🎉
+📖 How to Use
+Audio Dialogue Mode
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Click on "Audio Dialogue" tab
+Select a topic (Supply & Demand, Market Equilibrium, etc.)
+The AI tutor will greet you and introduce the topic
+Click the speaker icon 🔊 to hear responses
+Type your questions in the input field
+Press Enter or click Send to ask
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Video Summaries
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Click on "Video Summaries" tab
+Watch embedded YouTube videos
+Review AI-generated summaries
+Check key learning points
+Access the chapter PDF
 
-### `npm run eject`
+🎯 Features Breakdown
+1. Interactive AI Tutor
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Real-time conversation with Claude AI
+Context-aware responses about economics
+Natural language understanding
+Continuous dialogue with memory
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. Text-to-Speech Audio
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Browser-native speech synthesis
+Adjustable speed and pitch
+Play/pause controls
+Works on all modern browsers
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3. Video Integration
 
-## Learn More
+Embedded YouTube videos
+Comprehensive summaries
+Key point extraction
+Direct PDF access
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+4. Modern UI/UX
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Responsive design (mobile, tablet, desktop)
+Smooth animations
+Custom scrollbars
+Gradient backgrounds
+Shadow effects
 
-### Code Splitting
+🛠️ Technologies Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+React 18 - Frontend framework
+Tailwind CSS - Styling
+Lucide React - Icons
+Claude Sonnet 4 - AI responses
+Web Speech API - Text-to-speech
+YouTube IFrame API - Video embedding
 
-### Analyzing the Bundle Size
+📁 File Structure Explained
+src/
+├── components/
+│   ├── AudioDialogue.jsx    # AI chat interface with audio
+│   ├── VideoSummaries.jsx   # Video player and summaries
+│   └── Header.jsx           # Navigation and branding
+├── App.jsx                  # Main app component
+├── index.jsx               # React entry point
+└── index.css              # Global styles + Tailwind
+🔧 Customization
+Adding More Topics
+Edit src/components/AudioDialogue.jsx:
+javascriptconst topics = [
+  'Supply and Demand',
+  'Market Equilibrium',
+  'Your New Topic Here'
+];
+Adding More Videos
+Edit src/components/VideoSummaries.jsx:
+javascriptconst videoSummaries = [
+  {
+    title: "Your Video Title",
+    youtubeId: "VIDEO_ID_HERE",
+    summary: "Video description",
+    keyPoints: ["Point 1", "Point 2"]
+  }
+];
+Modifying Economics Context
+Update the economicsContext variable in AudioDialogue.jsx to change the AI tutor's knowledge base.
+🐛 Troubleshooting
+Issue: Dependencies won't install
+Solution: Try npm install --legacy-peer-deps
+Issue: Tailwind styles not working
+Solution: Make sure index.css includes the Tailwind directives
+Issue: Audio not playing
+Solution: Ensure browser allows audio playback (check browser settings)
+Issue: Build errors
+Solution: Clear node_modules and reinstall
+bashrm -rf node_modules package-lock.json
+npm install
+📝 Important Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+No API Key Required: The Claude API calls work without an API key in this environment
+Browser Compatibility: Works on Chrome, Firefox, Safari, Edge (latest versions)
+Text-to-Speech: Uses browser's built-in speech synthesis
+Internet Required: For AI responses and video streaming
 
-### Making a Progressive Web App
+🚀 Building for Production
+bash# Create production build
+npm run build
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+# The build folder will contain optimized files
+# Deploy the build folder to any static hosting service
+📦 Deployment Options
 
-### Advanced Configuration
+Vercel: vercel --prod
+Netlify: Drag & drop build folder
+GitHub Pages: Use gh-pages package
+AWS S3: Upload to S3 bucket
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+🎨 Color Scheme
 
-### Deployment
+Primary Blue: #2563eb
+Secondary Purple: #9333ea
+Success Green: #16a34a
+Background: Gradient from blue-50 to purple-50
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+📄 License
+This project is created for educational purposes.
+🤝 Contributing
+Feel free to fork this project and customize it for your needs!
+📧 Support
+If you encounter any issues, please check the troubleshooting section above.
